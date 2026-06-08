@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seluruh isi Char rick n Morty</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: bisque;
+        }
+
+        main {
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            padding: 50px 25px;
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1120px;
+            max-height: 100%;
+            margin: 25px auto;
+        }
+
+        .char {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            width: 350px;
+            border: 2px solid black;
+            border-radius: 16px;
+            background-color: white;
+        }
+
+        .areaSrc {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+            width: 800px;
+        }
+
+        .srcinput {
+            border: 2px solid black;
+            height: 100%;
+            width: 100%;
+            padding: 20px 15px;
+            border-radius: 16px 0 0 16px;
+        }
+
+        .iconSrc {
+            height: 50px;
+            width: 50px;
+            padding: 5px;
+            margin: 0;
+            border: 2px solid black;
+            color: black;
+            border-radius: 0 16px 16px 0;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .gambarChar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 450px;
+            width: 100%;
+            padding-top: 0;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .textChar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>Seluruh Character Rick and Morty</h1>
+        <div class="areaSrc">
+            <input type="text" id="srcinput" class="srcinput" placeholder="Masukan nama Character">
+            <i data-lucide="search" class="iconSrc"></i>
+        </div>
+        <section class="list">
+            <!-- <div class="char">a</div>
+            <div class="char">
+                <img src="/tugas3/asset/arlan.jpeg" alt="orang" class="gambarChar">
+                <h2 class="textChar">arlan</h2>
+            </div>
+            <div class="char">a</div>
+            <div class="char">a</div>
+            <div class="char">a</div>
+            <div class="char">a</div>
+            <div class="char">a</div>
+            <div class="char">a</div>
+            <div class="char">a</div> -->
+        </section>
+    </main>
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        const btnCari = document.querySelector("#srcinput")
+
+        let hasilTampung = [];
+
+        async function getData() {
+            try {
+                const url = await fetch("https://rickandmortyapi.com/api/character");
+
+                const data = await url.json();
+                // console.log(data);
+                hasilTampung = data.results;
+
+                tampilkanCharacter(hasilTampung)
+            } catch (error) {
+                console.error("Proses fetch gagal:", error);
+            }
+        }
+        getData();
+
+        function tampilkanCharacter(data) {
+            const listContainer = document.querySelector(".list")
+            listContainer.textContent = "";
+
+
+            data.forEach(char => {
+                const card = document.createElement("div")
+                card.classList.add("char")
+
+                const img = document.createElement("img")
+                img.classList.add("gambarChar");
+                img.src = char.image;
+                img.alt = char.name;
+
+                const nameTag = document.createElement("h2");
+                nameTag.classList.add("textChar");
+                nameTag.textContent = char.name;
+
+                card.appendChild(img)
+                card.appendChild(nameTag)
+
+                listContainer.appendChild(card);
+            });
+        }
+
+        btnCari.addEventListener("input", () => {
+            const kataKunci = btnCari.value.toLowerCase()
+
+            const hasilFilter = hasilTampung.filter((data) => {
+                return data.name.toLowerCase().includes(kataKunci)
+            })
+
+            tampilkanCharacter(hasilFilter);
+        })
+    </script>
+</body>
+
+</html>
